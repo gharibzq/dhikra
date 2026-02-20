@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأذكار - ذِكرىٰ</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dhikr-page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.05));
+            border-radius: var(--radius);
+        }
+
+        body.dark-mode .dhikr-page-header {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(16, 185, 129, 0.1));
+        }
+
+        .dhikr-page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .dhikr-page-header h1 {
+            color: var(--primary-light);
+        }
+
+        .dhikr-page-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .dhikr-page-header p {
+            color: var(--text-dark);
+        }
+
+        .dhikr-section {
+            margin-bottom: 3rem;
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+        }
+
+        body.dark-mode .dhikr-section {
+            background: var(--card-dark);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, var(--primary), var(--primary-light)) 1;
+        }
+
+        body.dark-mode .section-header {
+            border-image: linear-gradient(90deg, var(--primary-light), var(--accent)) 1;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        body.dark-mode .section-title {
+            color: var(--primary-light);
+        }
+
+        .section-count {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .dhikr-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .dhikr-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: #f1f5f9;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            gap: 1rem;
+        }
+
+        body.dark-mode .dhikr-item {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .dhikr-item:hover {
+            background: #e2e8f0;
+            border-color: var(--primary);
+            transform: translateX(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        body.dark-mode .dhikr-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-light);
+        }
+
+        .dhikr-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dhikr-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+            word-break: break-word;
+        }
+
+        body.dark-mode .dhikr-text {
+            color: var(--primary-light);
+        }
+
+        .dhikr-translation {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        body.dark-mode .dhikr-translation {
+            color: var(--text-dark);
+        }
+
+        .dhikr-counter-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 100px;
+        }
+
+        .counter-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .counter-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-reset {
+            padding: 0.5rem 0.75rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .dhikr-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.05));
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .stat-card {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(16, 185, 129, 0.1));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .stat-value {
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        body.dark-mode .stat-label {
+            color: var(--text-dark);
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .dhikr-page-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .dhikr-page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .dhikr-section {
+                padding: 1.5rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .dhikr-item {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1.25rem;
+            }
+
+            .dhikr-counter-wrapper {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 2px solid var(--border);
+            }
+
+            body.dark-mode .dhikr-counter-wrapper {
+                border-top-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .dhikr-text {
+                font-size: 1.15rem;
+            }
+
+            .counter-value {
+                font-size: 1.75rem;
+            }
+
+            .counter-actions {
+                width: 100%;
+            }
+
+            .counter-actions button {
+                flex: 1;
+            }
+
+            .dhikr-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dhikr-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .dhikr-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🕌 ذِكرىٰ</a>
+            <div class="header-right">
+                <div class="points-badge">
+                    <span id="totalPoints">0</span>نقاط
+                </div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="quran.html" class="nav-link">القرآن</a>
+                    <a href="dhikr.html" class="nav-link active">الأذكار</a>
+                </div>
+                <button class="theme-toggle" id="darkModeToggle">🌙 الوضع الليلي</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="dhikr-page-header">
+            <h1>📿 الأذكار</h1>
+            <p>أذكار الصباح والمساء والأذكار العامة</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="dhikr-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalDhikr">0</div>
+                <div class="stat-label">إجمالي الأذكار</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="morningDhikr">0</div>
+                <div class="stat-label">أذكار الصباح</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="eveningDhikr">0</div>
+                <div class="stat-label">أذكار المساء</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="generalDhikr">0</div>
+                <div class="stat-label">أذكار عامة</div>
+            </div>
+        </div>
+
+        <!-- Morning Dhikr Section -->
+        <div class="dhikr-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>🌅</span>
+                    <span>أذكار الصباح</span>
+                </div>
+                <div class="section-count" id="morningCount">0</div>
+            </div>
+            <div class="dhikr-list" id="morningDhikrList"></div>
+        </div>
+
+        <!-- Evening Dhikr Section -->
+        <div class="dhikr-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>🌙</span>
+                    <span>أذكار المساء</span>
+                </div>
+                <div class="section-count" id="eveningCount">0</div>
+            </div>
+            <div class="dhikr-list" id="eveningDhikrList"></div>
+        </div>
+
+        <!-- General Dhikr Section -->
+        <div class="dhikr-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>📿</span>
+                    <span>أذكار عامة</span>
+                </div>
+                <div class="section-count" id="generalCount">0</div>
+            </div>
+            <div class="dhikr-list" id="generalDhikrList"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+    <script src="dhikr.js"></script>
+    <script>
+        // تحديث عدد الأذكار في كل قسم
+        function updateSectionCounts() {
+            const dhikrData = loadDhikrData();
+            
+            let morning = 0;
+            let evening = 0;
+            let general = 0;
+            
+            morningDhikr.forEach(d => {
+                morning += dhikrData[d.id] || 0;
+            });
+            
+            eveningDhikr.forEach(d => {
+                evening += dhikrData[d.id] || 0;
+            });
+            
+            generalDhikr.forEach(d => {
+                general += dhikrData[d.id] || 0;
+            });
+            
+            const morningCountEl = document.getElementById('morningCount');
+            const eveningCountEl = document.getElementById('eveningCount');
+            const generalCountEl = document.getElementById('generalCount');
+            
+            if (morningCountEl) morningCountEl.textContent = morning;
+            if (eveningCountEl) eveningCountEl.textContent = evening;
+            if (generalCountEl) generalCountEl.textContent = general;
+        }
+
+        // تعديل دالة updateStats لتحديث العناوين أيضاً
+        const originalUpdateStats = updateStats;
+        updateStats = function() {
+            originalUpdateStats();
+            updateSectionCounts();
+        };
+
+        // تحديث العناوين عند التحميل
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', updateSectionCounts);
+        } else {
+            updateSectionCounts();
+        }
+    </script>
+</body>
+</html>
